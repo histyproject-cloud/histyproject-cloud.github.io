@@ -154,6 +154,27 @@
     -webkit-mask-image:radial-gradient(600px 380px at 62% 8%, #000 10%, transparent 78%);
   }
   .hero .wrap{position:relative}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr); gap:56px; align-items:center}
+  .hero-card{
+    position:relative; padding:30px 30px 26px; border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 70px rgba(3,8,20,.55);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  .hero-card::before{
+    content:""; position:absolute; left:30px; right:30px; top:0; height:2px;
+    background:linear-gradient(90deg,rgba(96,165,250,0),#60A5FA,rgba(96,165,250,0));
+    border-radius:2px;
+  }
+  .hc-label{font-size:11.5px; font-weight:800; letter-spacing:.18em; color:#8FB4EA}
+  .hc-title{margin-top:10px; font-size:21px; font-weight:800; letter-spacing:-.03em; color:#fff}
+  .hc-price{margin-top:4px; font-size:13.5px; color:#9FB2CB; font-weight:600}
+  .hc-list{margin-top:20px; display:grid; gap:11px}
+  .hc-list li{display:flex; gap:11px; align-items:flex-start; font-size:14.6px; font-weight:600; color:#DDE7F6}
+  .hc-list svg{flex:none; width:17px; height:17px; margin-top:3px; color:#60A5FA}
+  .hc-foot{margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,.13); display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; color:#9FB2CB}
+  .hc-foot strong{color:#fff; font-size:13.5px}
   .badge{
     display:inline-flex; align-items:center; gap:9px;
     padding:9px 16px; border-radius:999px;
@@ -375,6 +396,8 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr; gap:0}
+    .hero-card{display:none}
     .nav{display:none}
     .work-grid{grid-template-columns:repeat(2,1fr)}
     .grid-3{grid-template-columns:repeat(2,1fr)}
@@ -442,6 +465,8 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap">
+      <div class="hero-grid">
+      <div class="hero-copy">
       <p class="badge"><span class="dot" aria-hidden="true"></span>히스티(HISTY) | 소프트웨어 개발 공급 사업자</p>
       <h1>기획부터 스토어 출시까지,<br><span class="accent">69만 원 올인원 앱 개발</span></h1>
       <p class="hero-sub">
@@ -459,6 +484,23 @@
         <a class="btn btn-ghost btn-lg" href="#package">69만 원 패키지 보기</a>
       </div>
       <p class="hero-note">상담과 견적은 무료입니다. 기획서가 없어도 문의하실 수 있습니다.</p>
+      </div>
+
+      <aside class="hero-card" aria-label="패키지 요약">
+        <p class="hc-label">PACKAGE SUMMARY</p>
+        <p class="hc-title">69만 원 올인원 패키지</p>
+        <p class="hc-price">Google Play 출시 기준 | 표준 60일</p>
+        <ul class="hc-list">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>3페이지 맞춤 디자인과 Flutter 개발</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Firebase 백엔드와 구글 로그인</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>결제 시스템과 약관 초안</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>14일 비공개 테스트 테스터 모집과 대행</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Play 등록, 심사, 출시</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>전체 소스코드와 관리 가이드 인계</li>
+        </ul>
+        <div class="hc-foot"><strong>추가 옵션은 착수 전 확정</strong><span>환불 보장 적용</span></div>
+      </aside>
+      </div>
 
       <div class="stats">
         <div class="stat"><strong>690,000원</strong><span>올인원 고정가</span></div>
