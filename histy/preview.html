@@ -16,6 +16,7 @@
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
   var f = document.getElementById('f');
+  f.src = '/histy/?v=' + (q.get('v') || Date.now());
   f.style.width = w + 'px';
   f.style.height = '1000px';
   f.addEventListener('load', function () {
