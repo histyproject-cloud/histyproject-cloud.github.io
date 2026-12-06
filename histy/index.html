@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>히스티(HISTY) | 기획부터 스토어 출시까지 69만 원 앱 개발</title>
+<meta name="description" content="소프트웨어 개발 공급 사업자 히스티(HISTY)가 기획 정리부터 Flutter 개발, Firebase 백엔드, 스토어 출시까지 690,000원에 진행합니다. 출시 실패 시 100% 환불 보장, 14일 비공개 테스트 전담, 전체 소스코드 인계.">
+<meta name="keywords" content="앱 개발, 앱 제작, 플러터, Flutter, 안드로이드 앱 개발, 구글 플레이 출시, MVP 개발, 소프트웨어 개발 외주, 히스티, HISTY">
+<link rel="canonical" href="https://histyproject-cloud.github.io/histy/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="히스티(HISTY)">
+<meta name="theme-color" content="#0B1120">
+<meta property="og:site_name" content="히스티(HISTY)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="히스티(HISTY) | 기획부터 스토어 출시까지 69만 원 앱 개발">
+<meta property="og:description" content="기획 정리부터 Flutter 개발, Firebase 백엔드, Google Play 출시까지 690,000원. 출시 실패 시 100% 환불 보장, 14일 비공개 테스트 전담, 전체 소스코드 인계.">
+<meta property="og:url" content="https://histyproject-cloud.github.io/histy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="히스티(HISTY) | 69만 원 올인원 앱 개발">
+<meta name="twitter:description" content="기획부터 스토어 출시까지 690,000원. 출시 실패 시 100% 환불 보장, 14일 비공개 테스트 전담, 전체 소스코드 인계.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Cpath d='M20 16h7v13h10V16h7v32h-7V35H27v13h-7z' fill='%232563EB'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Cpath d='M20 16h7v13h10V16h7v32h-7V35H27v13h-7z' fill='%232563EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "히스티(HISTY)",
+  "alternateName": "HISTY",
+  "url": "https://histyproject-cloud.github.io/histy/",
+  "description": "기획 정리부터 Flutter 앱 개발, Firebase 백엔드, Google Play 스토어 출시까지 690,000원에 진행하는 소프트웨어 개발 공급 사업자.",
+  "email": "histy.helper@gmail.com",
+  "telephone": "+82-70-4509-0356",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "구의강변로 11",
+    "addressLocality": "광진구",
+    "addressRegion": "서울특별시",
+    "addressCountry": "KR"
+  },
+  "areaServed": "KR",
+  "priceRange": "690,000원",
+  "makesOffer": {
+    "@type": "Offer",
+    "name": "69만 원 올인원 앱 개발 패키지",
+    "price": "690000",
+    "priceCurrency": "KRW",
+    "description": "홈, 서비스, 마이페이지 3페이지 맞춤 디자인 및 Flutter 개발, Firebase 백엔드, 구글 로그인, 결제 시스템, 이용약관 및 개인정보처리방침 초안, 14일 비공개 테스트 대행, Google Play 출시, 전체 소스코드 및 관리 가이드 인계."
+  }
+}
+</script>
+<style>
+  :root{
+    --navy:#0B1120;
+    --navy-2:#111827;
+    --blue:#2563EB;
+    --blue-600:#1D4ED8;
+    --blue-100:#DBEAFE;
+    --ink:#0F172A;
+    --sub:#48566B;
+    --muted:#7C889B;
+    --line:#E3E8F0;
+    --soft:#F5F8FF;
+    --white:#FFFFFF;
+    --radius:18px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.05);
+    --shadow-md:0 18px 50px rgba(11,17,32,.12);
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.28; letter-spacing:-.03em; font-weight:800}
+  p{margin:0}
+  a{color:inherit; text-decoration:none}
+  ul,ol{margin:0; padding:0; list-style:none}
+  img,svg{max-width:100%}
+  .wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 24px}
+  .skip{
+    position:absolute; left:-9999px; top:0; background:var(--blue); color:#fff;
+    padding:10px 16px; border-radius:0 0 10px 0; z-index:100;
+  }
+  .skip:focus{left:0}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,17,32,.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .head-inner{display:flex; align-items:center; gap:28px; height:70px}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:-.02em}
+  .brand-mark{
+    width:34px; height:34px; display:grid; place-items:center;
+    border-radius:10px; background:linear-gradient(140deg,#3B82F6,#1D4ED8);
+    font-size:16px; font-weight:900; color:#fff; letter-spacing:0;
+  }
+  .brand-word{font-size:18px; line-height:1}
+  .brand-word span{display:block; font-size:10.5px; font-weight:600; color:#94A3B8; letter-spacing:.14em; margin-top:4px}
+  .nav{display:flex; gap:26px; margin-left:auto; font-size:15px; font-weight:600; color:#C7D2E3}
+  .nav a{padding:6px 0; border-bottom:2px solid transparent; transition:color .2s,border-color .2s}
+  .nav a:hover{color:#fff; border-color:var(--blue)}
+  .head-cta{margin-left:8px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:inherit; font-weight:700; letter-spacing:-.02em; text-align:center;
+    border:1px solid transparent; border-radius:12px; cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--blue); color:#fff; box-shadow:0 10px 24px rgba(37,99,235,.32)}
+  .btn-primary:hover{background:var(--blue-600); transform:translateY(-2px); box-shadow:0 14px 30px rgba(37,99,235,.38)}
+  .btn-ghost{background:rgba(255,255,255,.06); color:#E6EDF9; border-color:rgba(255,255,255,.22)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12); transform:translateY(-2px)}
+  .btn-outline{background:#fff; color:var(--ink); border-color:var(--line); box-shadow:var(--shadow-sm)}
+  .btn-outline:hover{border-color:#C6D4EC; transform:translateY(-2px)}
+  .btn-lg{padding:19px 32px; font-size:17.5px; border-radius:14px}
+  .btn-md{padding:14px 24px; font-size:16px}
+  .btn-sm{padding:10px 18px; font-size:14.5px; border-radius:10px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#fff;
+    background:
+      radial-gradient(900px 480px at 78% -10%, rgba(37,99,235,.42), transparent 62%),
+      radial-gradient(700px 420px at 8% 105%, rgba(59,130,246,.20), transparent 60%),
+      linear-gradient(180deg,#0B1120 0%,#101a30 58%,#111827 100%);
+    padding:88px 0 96px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(148,163,184,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.09) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(600px 380px at 62% 8%, #000 10%, transparent 78%);
+    -webkit-mask-image:radial-gradient(600px 380px at 62% 8%, #000 10%, transparent 78%);
+  }
+  .hero .wrap{position:relative}
+  .badge{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:9px 16px; border-radius:999px;
+    background:rgba(37,99,235,.16); border:1px solid rgba(96,165,250,.42);
+    color:#BFD6FF; font-size:14.5px; font-weight:700; letter-spacing:-.01em;
+  }
+  .badge .dot{width:7px; height:7px; border-radius:50%; background:#60A5FA; box-shadow:0 0 0 4px rgba(96,165,250,.18)}
+  .hero h1{
+    margin:26px 0 0; font-size:clamp(2.15rem, 4.6vw, 3.65rem);
+    line-height:1.24; letter-spacing:-.045em; max-width:15.5em;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(96deg,#7EB0FF 0%,#4F8DFF 45%,#93C5FD 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    margin-top:22px; max-width:34em; color:#B9C6DA; font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.78;
+  }
+  .trust{display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:30px}
+  .trust li{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:10px 16px 10px 12px; border-radius:11px;
+    background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13);
+    font-size:15px; font-weight:600; color:#E8EEFA;
+  }
+  .trust svg{flex:none; width:19px; height:19px; color:#5AA2FF}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:38px}
+  .hero-note{margin-top:18px; color:#8FA0B8; font-size:14px}
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:64px;
+  }
+  .stat{
+    padding:22px 20px; border-radius:14px;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.11);
+  }
+  .stat strong{display:block; font-size:clamp(1.35rem,2.4vw,1.7rem); letter-spacing:-.04em; color:#fff}
+  .stat span{display:block; margin-top:6px; font-size:13.5px; color:#93A3B9; font-weight:600}
+
+  /* ---------- sections ---------- */
+  .section{padding:96px 0}
+  .section-soft{background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .sec-head{max-width:44em}
+  .eyebrow{
+    display:inline-block; font-size:14px; font-weight:800; letter-spacing:.02em;
+    color:var(--blue); background:var(--blue-100); padding:6px 12px; border-radius:8px;
+  }
+  .sec-head h2{margin-top:18px; font-size:clamp(1.7rem,3.1vw,2.5rem); letter-spacing:-.04em}
+  .sec-head p{margin-top:16px; color:var(--sub); font-size:17px; line-height:1.8}
+  .grid{display:grid; gap:20px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 28px; box-shadow:var(--shadow-sm);
+  }
+  .card h3{font-size:19.5px; letter-spacing:-.03em}
+  .card p{margin-top:10px; color:var(--sub); font-size:15.5px; line-height:1.75}
+  .icon-box{
+    width:46px; height:46px; border-radius:12px; display:grid; place-items:center;
+    background:var(--blue-100); color:var(--blue-600); margin-bottom:18px;
+  }
+  .icon-box svg{width:23px; height:23px}
+  .why-grid{margin-top:44px}
+
+  /* ---------- package ---------- */
+  .package{margin-top:48px; display:grid; grid-template-columns:0.92fr 1.08fr; gap:0; border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-md); background:#fff}
+  .price-panel{
+    position:relative; padding:46px 40px; color:#fff;
+    background:
+      radial-gradient(520px 300px at 90% 0%, rgba(96,165,250,.42), transparent 60%),
+      linear-gradient(165deg,#0B1120,#16233D 70%,#111827);
+  }
+  .price-panel .label{font-size:14.5px; font-weight:700; color:#A9C2E6; letter-spacing:.01em}
+  .price-panel h3{margin-top:12px; font-size:22px; color:#fff; letter-spacing:-.03em}
+  .price{margin-top:26px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .price .num{font-size:clamp(2.6rem,5vw,3.4rem); font-weight:800; letter-spacing:-.05em; line-height:1}
+  .price .unit{font-size:22px; font-weight:700; color:#DCE7F8}
+  .price-sub{margin-top:14px; color:#A9B8CE; font-size:15px}
+  .price-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+  .price-tags li{
+    font-size:13.5px; font-weight:700; color:#D7E5FF;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+    padding:7px 12px; border-radius:8px;
+  }
+  .price-panel .btn{margin-top:32px; width:100%}
+  .price-panel .fine{margin-top:14px; font-size:12.8px; color:#8FA1BA; line-height:1.65}
+  .include-panel{padding:46px 40px}
+  .include-panel h3{font-size:20px; letter-spacing:-.03em}
+  .include-panel .lead{margin-top:10px; color:var(--sub); font-size:15.5px}
+  .include-list{margin-top:24px; display:grid; gap:0}
+  .include-list li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:13px 0; border-top:1px solid var(--line); font-size:15.8px; font-weight:600; color:#22304A;
+  }
+  .include-list li:first-child{border-top:0; padding-top:0}
+  .include-list svg{flex:none; width:20px; height:20px; margin-top:2px; color:var(--blue)}
+  .include-list b{font-weight:800; color:var(--ink)}
+
+  .options{margin-top:26px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff}
+  .options h3{font-size:18px; padding:22px 26px 0}
+  .options table{width:100%; border-collapse:collapse; margin-top:14px}
+  .options th,.options td{text-align:left; padding:14px 26px; font-size:15.3px; border-top:1px solid var(--line)}
+  .options th{color:var(--muted); font-weight:700; font-size:13.5px; letter-spacing:.01em; background:#FAFCFF}
+  .options td:last-child{text-align:right; font-weight:800; color:var(--blue-600); white-space:nowrap}
+  .options tr td:first-child{font-weight:600; color:#22304A}
+  .options .note{padding:16px 26px 20px; color:var(--muted); font-size:13.8px; border-top:1px solid var(--line)}
+
+  /* ---------- tech ---------- */
+  .tech-grid{margin-top:44px}
+  .tech-card{display:flex; gap:16px; align-items:flex-start}
+  .tech-card .icon-box{margin-bottom:0; flex:none}
+  .tech-card h3{font-size:18px}
+  .tech-card p{margin-top:6px; font-size:15.2px}
+  .tech-note{
+    margin-top:24px; padding:20px 24px; border-radius:14px;
+    background:#F7FAFF; border:1px solid #DCE7FA; color:#33415C; font-size:15px; line-height:1.75;
+  }
+  .tech-note b{color:var(--blue-600)}
+
+  /* ---------- portfolio ---------- */
+  .work-grid{margin-top:46px; grid-template-columns:repeat(3,1fr)}
+  .work{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow-sm); display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .work:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#CBD9EE}
+  .thumb{
+    position:relative; aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:space-between;
+    padding:22px; color:#fff; overflow:hidden;
+  }
+  .thumb::after{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size:18px 18px; opacity:.5;
+  }
+  .thumb .en{position:relative; z-index:1; font-size:12.5px; font-weight:800; letter-spacing:.18em; color:rgba(255,255,255,.82)}
+  .thumb .kr{position:relative; z-index:1; font-size:clamp(1.15rem,1.8vw,1.4rem); font-weight:800; letter-spacing:-.03em; line-height:1.3}
+  .thumb .platform{
+    position:absolute; right:16px; top:16px; z-index:1;
+    font-size:11.5px; font-weight:800; letter-spacing:.04em;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3);
+    padding:5px 9px; border-radius:6px; color:#fff;
+  }
+  .t-carto{background:linear-gradient(140deg,#1E3A8A,#2563EB 62%,#60A5FA)}
+  .t-genius{background:linear-gradient(140deg,#14532D,#15803D 60%,#65A30D)}
+  .t-running{background:linear-gradient(140deg,#7C2D12,#C2410C 58%,#F59E0B)}
+  .t-mingle{background:linear-gradient(140deg,#4C1D95,#6D28D9 58%,#A78BFA)}
+  .t-alien{background:linear-gradient(140deg,#0F172A,#1E293B 55%,#0EA5E9)}
+  .t-curtain{background:linear-gradient(140deg,#701A35,#9F1239 58%,#E11D48)}
+  .work-body{padding:24px 24px 26px; display:flex; flex-direction:column; gap:10px; flex:1}
+  .work-body h3{font-size:18.5px}
+  .work-body p{color:var(--sub); font-size:15px; line-height:1.7; flex:1}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{font-size:12.5px; font-weight:700; color:#3B4C68; background:#F1F5FB; border:1px solid #E1E8F4; padding:5px 9px; border-radius:7px}
+
+  /* ---------- process ---------- */
+  .steps{margin-top:46px; display:grid; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#fff}
+  .step{
+    display:grid; grid-template-columns:96px 1fr auto; gap:24px; align-items:start;
+    padding:28px 32px; border-top:1px solid var(--line);
+  }
+  .step:first-child{border-top:0}
+  .step-no{
+    font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--blue);
+    display:flex; align-items:center; gap:10px;
+  }
+  .step-no .bar{width:26px; height:2px; background:var(--blue); border-radius:2px}
+  .step h3{font-size:19px}
+  .step p{margin-top:8px; color:var(--sub); font-size:15.4px; line-height:1.75}
+  .step .day{font-size:13.5px; font-weight:700; color:#5B6B84; background:#F1F5FB; border:1px solid #E1E8F4; padding:6px 11px; border-radius:8px; white-space:nowrap}
+
+  /* ---------- faq ---------- */
+  .faq{margin-top:44px; display:grid; gap:12px; max-width:900px}
+  .faq details{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:0; box-shadow:var(--shadow-sm); overflow:hidden;
+  }
+  .faq summary{
+    cursor:pointer; list-style:none; padding:22px 26px;
+    font-size:16.5px; font-weight:700; color:#1B2740; letter-spacing:-.02em;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+"; flex:none; width:24px; height:24px; display:grid; place-items:center;
+    border-radius:7px; background:#EEF4FF; color:var(--blue-600); font-weight:800; font-size:16px;
+  }
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 26px 24px; color:var(--sub); font-size:15.5px; line-height:1.8}
+  .faq .a a{color:var(--blue-600); font-weight:700; border-bottom:1px solid rgba(37,99,235,.35)}
+
+  /* ---------- final cta ---------- */
+  .final{
+    color:#fff; padding:88px 0;
+    background:
+      radial-gradient(760px 360px at 18% 0%, rgba(37,99,235,.45), transparent 62%),
+      radial-gradient(600px 320px at 92% 100%, rgba(59,130,246,.22), transparent 60%),
+      linear-gradient(180deg,#0B1120,#111827);
+  }
+  .final-inner{display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap}
+  .final h2{font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-.04em; max-width:16em}
+  .final p{margin-top:14px; color:#B7C5D9; font-size:16.5px; max-width:34em}
+  .final .btn-primary{box-shadow:0 14px 34px rgba(37,99,235,.42)}
+  .final .mail{margin-top:16px; font-size:14.5px; color:#9DB0C8}
+  .final .mail a{border-bottom:1px solid rgba(157,176,200,.5)}
+
+  /* ---------- footer ---------- */
+  .site-foot{background:#070C17; color:#93A2B8; padding:44px 0 52px; border-top:1px solid rgba(255,255,255,.07)}
+  .foot-top{display:flex; align-items:center; gap:14px; justify-content:space-between; flex-wrap:wrap; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot-brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800}
+  .foot-brand .brand-mark{width:30px; height:30px; border-radius:9px; font-size:14px}
+  .foot-brand small{display:block; font-size:11px; font-weight:600; letter-spacing:.14em; color:#7E8FA6; margin-top:3px}
+  .foot-top .btn{padding:10px 16px; font-size:14px}
+  .foot-info{margin-top:24px; font-size:13.8px; line-height:2.05; color:#8B9BB1}
+  .foot-info .sep{color:#38465C; padding:0 9px}
+  .foot-info a{border-bottom:1px solid rgba(139,155,177,.35)}
+  .copyright{margin-top:16px; font-size:12.8px; color:#607086}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .nav{display:none}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .package{grid-template-columns:1fr}
+    .price-panel, .include-panel{padding:38px 32px}
+    .stats{grid-template-columns:repeat(2,1fr); margin-top:52px}
+    .section{padding:80px 0}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:64px 0 72px}
+    .hero h1{max-width:none}
+    .hero-actions .btn{width:100%}
+    .trust li{font-size:14px; padding:9px 13px 9px 11px}
+    .grid-3,.grid-2,.work-grid{grid-template-columns:1fr}
+    .section{padding:64px 0}
+    .card{padding:26px 22px}
+    .step{grid-template-columns:1fr; gap:12px; padding:24px 22px}
+    .step-no{margin-bottom:2px}
+    .step .day{justify-self:start}
+    .faq summary{padding:19px 20px; font-size:15.8px}
+    .faq .a{padding:0 20px 22px}
+    .options th,.options td{padding:13px 18px; font-size:14.6px}
+    .options h3{padding:20px 18px 0}
+    .options .note{padding:14px 18px 18px}
+    .price-panel,.include-panel{padding:32px 22px}
+    .final{padding:64px 0}
+    .final .btn{width:100%}
+    .stats{gap:10px}
+    .stat{padding:18px 16px}
+    .foot-info{line-height:1.95}
+    .foot-info .sep{display:block; height:0; overflow:hidden; padding:0}
+    .foot-info span.line{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.work{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="히스티 홈">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-word">HISTY<span>SOFTWARE DEVELOPMENT</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#why">강점</a>
+      <a href="#package">패키지</a>
+      <a href="#tech">개발 방식</a>
+      <a href="#work">포트폴리오</a>
+      <a href="#process">진행 절차</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm head-cta" href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">무료 견적 문의</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>히스티(HISTY) | 소프트웨어 개발 공급 사업자</p>
+      <h1>기획부터 스토어 출시까지,<br><span class="accent">69만 원 올인원 앱 개발</span></h1>
+      <p class="hero-sub">
+        만들고 싶은 앱을 글로 적어 주시면 됩니다. 기획 정리, 맞춤 디자인, Flutter 개발,
+        Firebase 백엔드, 결제 연동, 비공개 테스트, Google Play 출시까지 한 번에 끝냅니다.
+        제작만 하고 끝나는 개발이 아니라, 스토어에 올라가는 순간까지 책임집니다.
+      </p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>출시 실패 시 100% 환불 보장</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>14일 비공개 테스트 전담</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>전체 소스코드 인계</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">무료 견적 및 제작 문의하기</a>
+        <a class="btn btn-ghost btn-lg" href="#package">69만 원 패키지 보기</a>
+      </div>
+      <p class="hero-note">상담과 견적은 무료입니다. 기획서가 없어도 문의하실 수 있습니다.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>690,000원</strong><span>올인원 고정가</span></div>
+        <div class="stat"><strong>6종</strong><span>앱, 웹 출시 포트폴리오</span></div>
+        <div class="stat"><strong>14일</strong><span>비공개 테스트 대행</span></div>
+        <div class="stat"><strong>2회</strong><span>디자인 시안 무료 수정</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">WHY HISTY</span>
+        <h2>제작만 하는 개발사가 아니라,<br>출시까지 책임지는 개발사입니다</h2>
+        <p>
+          앱은 만들어지는 것보다 스토어에 올라가는 과정이 더 어렵습니다. 심사 기준, 개인정보 처리,
+          결제 정책, 비공개 테스트까지 직접 부딪혀 본 경험으로 진행합니다.
+        </p>
+      </div>
+      <div class="grid grid-3 why-grid">
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.2 6.1 20.3l1.2-6.6L2.5 9l6.6-.9L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>출시까지 끝까지 책임</h3>
+          <p>개발 완료로 끝나지 않습니다. 스토어 등록 정보 작성, 심사 요청, 반려 대응, 출시 완료까지 히스티가 함께 처리합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>정식 등록 사업체</h3>
+          <p>사업자등록과 통신판매업 신고를 마친 소프트웨어 개발 공급 사업자입니다. 계약과 대금 처리도 정식 절차로 진행합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>투명한 고정가</h3>
+          <p>기본 범위는 690,000원입니다. 추가 페이지와 기능은 착수 전에 금액을 확정해 알려드리고, 진행 중에 임의로 늘리지 않습니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>앱과 웹 모두 출시</h3>
+          <p>Google Play, App Store에 올라간 앱과 실제 운영 중인 웹 서비스를 함께 만들어 왔습니다. 포트폴리오에서 직접 확인하세요.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 14l7 5 7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>최신 스택, 낮은 운영비</h3>
+          <p>Flutter와 Firebase 조합으로 초기 서버 비용과 관리 부담을 줄입니다. 사용자가 적은 초기 서비스는 대부분 무료 범위에서 운영됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>명확한 인수인계</h3>
+          <p>출시 후에는 앱 전체 소스코드와 Firebase, Play Console 관리 방법을 정리해 넘겨드립니다. 받은 개인정보는 인계 시점에 파기합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGE -->
+  <section class="section section-soft" id="package">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PACKAGE</span>
+        <h2>69만 원 올인원 패키지</h2>
+        <p>기획 정리부터 디자인, 개발, 테스트, 스토어 출시, 인수인계까지 하나의 패키지로 진행합니다. 아래 범위에 없는 기능은 미리 견적을 확정해 드립니다.</p>
+      </div>
+
+      <div class="package">
+        <div class="price-panel">
+          <p class="label">앱 제작과 출시 올인원</p>
+          <h3>Google Play 출시 기준</h3>
+          <p class="price"><span class="num">690,000</span><span class="unit">원</span></p>
+          <p class="price-sub">Flutter 앱 개발, Firebase 백엔드, 구글 로그인, 결제 시스템, 스토어 출시 포함</p>
+          <ul class="price-tags">
+            <li>3페이지</li>
+            <li>표준 60일</li>
+            <li>디자인 시안 2회 수정</li>
+            <li>출시 실패 시 100% 환불</li>
+          </ul>
+          <a class="btn btn-primary btn-md" href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">이 패키지로 무료 견적 받기</a>
+          <p class="fine">* 환불 보장은 구글 정책 위반 등 의뢰인 귀책 사유가 없는 경우에 적용되며, 세부 조건은 상담 시 안내드립니다.</p>
+        </div>
+
+        <div class="include-panel">
+          <h3>패키지 포함 내역</h3>
+          <p class="lead">추가 결제 없이 아래 범위 전체가 포함됩니다.</p>
+          <ul class="include-list">
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>홈, 서비스, 마이페이지 3페이지</b> 맞춤 디자인 및 Flutter 개발</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Firebase 백엔드</b> 구축과 데이터 연동</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>구글 로그인</b> 연동</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>결제 시스템</b> 연동 (Google Play 인앱결제)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>이용약관, 개인정보처리방침 초안</b> 작성 및 앱 연결</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>14일 비공개 테스트</b> 테스터 모집 및 대행</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Google Play 출시</b> 등록, 심사 요청, 반려 대응</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>전체 소스코드 및 관리 가이드</b> 인계</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="options">
+        <h3>추가 옵션</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>페이지 추가</td><td>1페이지 기준</td><td>60,000원</td></tr>
+            <tr><td>채팅 기능</td><td>1대1 실시간 채팅</td><td>100,000원</td></tr>
+            <tr><td>푸시 알림</td><td>Firebase Cloud Messaging</td><td>40,000원</td></tr>
+            <tr><td>iOS 출시</td><td>App Store 심사와 계정 세팅 포함</td><td>별도 협의</td></tr>
+            <tr><td>지도, 정산 등 기타 기능</td><td>범위 확인 후 견적</td><td>별도 협의</td></tr>
+          </tbody>
+        </table>
+        <p class="note">* 앱 아이콘 등 스토어 등록에 필요한 일부 에셋은 제작 지원되며, 이후 수정이 가능합니다. 추가 옵션은 착수 전에 금액과 일정을 확정합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">TECHNOLOGY</span>
+        <h2>검증된 기술로, 유지하기 쉬운 앱을 만듭니다</h2>
+        <p>화려한 기술보다 오래 운영할 수 있는 구조를 우선합니다. 출시 후 직접 관리하실 수 있도록 표준적인 스택만 사용합니다.</p>
+      </div>
+      <div class="grid grid-2 tech-grid">
+        <article class="card tech-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h3>Flutter</h3>
+            <p>안드로이드와 iOS를 같은 코드로 개발합니다. 지금은 Google Play로 출시하고, 이후 iOS 출시를 원하시면 같은 코드베이스에 화면과 기능을 더해 진행합니다.</p>
+          </div>
+        </article>
+        <article class="card tech-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 6v12c0 1.9 3.4 3.5 7.5 3.5s7.5-1.6 7.5-3.5V6" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12c0 1.9 3.4 3.5 7.5 3.5s7.5-1.6 7.5-3.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div>
+            <h3>Firebase</h3>
+            <p>구글의 백엔드 서비스로 서버를 따로 운영하지 않아도 되는 구조입니다. 인증, 데이터베이스, 푸시, 분석을 한곳에서 관리합니다.</p>
+          </div>
+        </article>
+        <article class="card tech-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/><path d="M6 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div>
+            <h3>Google Play 인앱결제</h3>
+            <p>구독, 포인트, 아이템처럼 앱 안에서 파는 디지털 상품은 구글 정책상 인앱결제만 사용할 수 있습니다. 정책에 맞는 방식으로 설계합니다.</p>
+          </div>
+        </article>
+        <article class="card tech-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.4-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h3>스토어 심사 대응</h3>
+            <p>개인정보 처리, 계정 삭제, 아동 안전 정책 등 최근 심사 기준을 반영해 준비합니다. 반려 사유가 나오면 통과될 때까지 대응합니다.</p>
+          </div>
+        </article>
+      </div>
+      <p class="tech-note">
+        <b>참고</b> Firebase 무료 플랜을 넘겨 발생하는 사용료는 의뢰인 계정으로 부과됩니다. 사용자가 많지 않은 초기 서비스는 대부분 무료 범위에서 운영됩니다.
+        구글 플레이 개발자 계정은 의뢰인 명의로 필요하며, 등록비 25달러(1회)는 의뢰인이 부담합니다. 계정 개설은 안내해 드립니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section section-soft" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PORTFOLIO</span>
+        <h2>직접 기획하고 출시한 서비스</h2>
+        <p>앱 5종과 웹 서비스 2종을 실제로 출시하고 운영하며 쌓은 경험으로 진행합니다. 아래 포트폴리오는 모두 스토어에 게시되었거나 운영 중인 서비스입니다.</p>
+      </div>
+      <div class="grid work-grid">
+        <article class="work">
+          <div class="thumb t-carto">
+            <span class="platform">WEB</span>
+            <span class="en">CARTOGRAPHIC</span>
+            <span class="kr">카토그래픽</span>
+          </div>
+          <div class="work-body">
+            <h3>카토그래픽</h3>
+            <p>웹소설, 웹툰 작가를 위한 작품 관리 SaaS 웹 서비스. 작품과 회차를 정리하고 집필 흐름을 관리합니다.</p>
+            <div class="chips"><span class="chip">SaaS 웹</span><span class="chip">기획</span><span class="chip">개발</span><span class="chip">배포</span></div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="thumb t-genius">
+            <span class="platform">AOS / iOS</span>
+            <span class="en">GENIUS CLASS</span>
+            <span class="kr">천재과외</span>
+          </div>
+          <div class="work-body">
+            <h3>천재과외</h3>
+            <p>학생과 선생님을 실시간으로 연결하는 과외 매칭 앱. 채팅 상담과 학력 인증, 시세 비교를 앱 안에서 처리합니다.</p>
+            <div class="chips"><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">실시간 채팅</span></div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="thumb t-running">
+            <span class="platform">ANDROID</span>
+            <span class="en">SURVIVAL RUNNING</span>
+            <span class="kr">서바이벌 러닝</span>
+          </div>
+          <div class="work-body">
+            <h3>서바이벌 러닝</h3>
+            <p>달릴수록 살아남는 러닝 보조 게임 앱. 기록과 거리, 칼로리를 게임 요소와 결합해 꾸준한 러닝을 돕습니다.</p>
+            <div class="chips"><span class="chip">Google Play</span><span class="chip">게임 요소</span><span class="chip">위치 기반</span></div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="thumb t-mingle">
+            <span class="platform">AOS / iOS</span>
+            <span class="en">MINGLE</span>
+            <span class="kr">밍글</span>
+          </div>
+          <div class="work-body">
+            <h3>밍글</h3>
+            <p>대학생 미팅 매칭 앱. 프로필과 조건을 등록하고 상대를 찾아 연결하는 흐름을 앱 하나로 구현했습니다.</p>
+            <div class="chips"><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">매칭</span></div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="thumb t-alien">
+            <span class="platform">AOS / iOS</span>
+            <span class="en">ALIEN FORTUNE</span>
+            <span class="kr">외계인이 알려줄게!</span>
+          </div>
+          <div class="work-body">
+            <h3>외계인이 알려줄게!</h3>
+            <p>픽셀아트 스타일로 만든 운세 앱. 매일의 운세를 게임 같은 화면과 캐릭터로 전달합니다.</p>
+            <div class="chips"><span class="chip">픽셀아트</span><span class="chip">운세</span><span class="chip">콘텐츠 앱</span></div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="thumb t-curtain">
+            <span class="platform">WEB</span>
+            <span class="en">CURTAIN CALL</span>
+            <span class="kr">커튼콜 티켓팅</span>
+          </div>
+          <div class="work-body">
+            <h3>커튼콜 티켓팅</h3>
+            <p>공연 정보 조회부터 좌석 선택, 예매 완료까지 실제 예매 흐름을 구현한 티켓팅 웹 서비스입니다.</p>
+            <div class="chips"><span class="chip">티켓팅 웹</span><span class="chip">좌석 선택</span><span class="chip">예매</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PROCESS</span>
+        <h2>진행 절차 5단계</h2>
+        <p>어디까지 진행되었는지 매 단계마다 공유합니다. 수정하고 싶은 부분은 말씀해 주시면 빠르게 반영합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-no"><span class="bar" aria-hidden="true"></span>STEP 01</span>
+          <div>
+            <h3>상담과 범위 확정</h3>
+            <p>기획서가 있으면 그대로, 없으면 만들고 싶은 앱을 글로 적어 주신 내용으로 시작합니다. 3페이지 안에서 구현할 범위와 일정, 최종 견적을 함께 정합니다.</p>
+          </div>
+          <span class="day">1~3일</span>
+        </div>
+        <div class="step">
+          <span class="step-no"><span class="bar" aria-hidden="true"></span>STEP 02</span>
+          <div>
+            <h3>계정 준비와 디자인 시안</h3>
+            <p>Firebase와 Play Console 등 필요한 계정을 준비합니다. 화면 디자인 시안을 먼저 보여드리고 2회까지 수정 의견을 반영합니다.</p>
+          </div>
+          <span class="day">약 1주</span>
+        </div>
+        <div class="step">
+          <span class="step-no"><span class="bar" aria-hidden="true"></span>STEP 03</span>
+          <div>
+            <h3>Flutter 앱 개발</h3>
+            <p>홈, 서비스, 마이페이지와 Firebase 백엔드, 구글 로그인, 결제 시스템, 약관 화면을 연결해 앱을 완성합니다. 진행 상황을 중간중간 보고드립니다.</p>
+          </div>
+          <span class="day">약 3~4주</span>
+        </div>
+        <div class="step">
+          <span class="step-no"><span class="bar" aria-hidden="true"></span>STEP 04</span>
+          <div>
+            <h3>테스트와 14일 비공개 테스트</h3>
+            <p>설치해서 직접 써 보실 수 있는 테스트 버전을 전달합니다. 기획 범위 안의 수정을 반영한 뒤 테스터 모집과 14일 비공개 테스트를 히스티가 대행합니다.</p>
+          </div>
+          <span class="day">2~3주</span>
+        </div>
+        <div class="step">
+          <span class="step-no"><span class="bar" aria-hidden="true"></span>STEP 05</span>
+          <div>
+            <h3>스토어 출시와 인수인계</h3>
+            <p>스토어 등록 정보와 스크린샷, 설명을 작성해 심사를 요청하고 반려되면 통과될 때까지 대응합니다. 출시 후 전체 소스코드와 계정 관리 가이드를 인계합니다.</p>
+          </div>
+          <span class="day">1~2주</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+        <p>아래에 없는 내용은 무료 견적 문의로 남겨 주시면 확인 후 연락드립니다.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>기획서가 없어도 진행할 수 있나요?</summary>
+          <div class="a">네. 만들고 싶은 앱의 기능과 대상 사용자를 글로 적어 주시면 됩니다. 상담에서 범위를 함께 정리해 견적과 일정을 확정합니다. <a href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">무료 견적 문의 바로가기</a></div>
+        </details>
+        <details>
+          <summary>690,000원에 정확히 무엇이 포함되나요?</summary>
+          <div class="a">홈, 서비스, 마이페이지 3페이지 맞춤 디자인과 Flutter 개발, Firebase 백엔드, 구글 로그인, 결제 시스템, 이용약관과 개인정보처리방침 초안, 14일 비공개 테스트 테스터 모집 및 대행, Google Play 출시, 전체 소스코드와 관리 가이드 인계가 포함됩니다.</div>
+        </details>
+        <details>
+          <summary>제작 기간은 얼마나 걸리나요?</summary>
+          <div class="a">표준 일정은 60일입니다. 기획 범위와 수정 반영 속도, 구글 심사 일정에 따라 달라질 수 있으며, 착수 전에 단계별 일정표를 확정해 드립니다.</div>
+        </details>
+        <details>
+          <summary>iOS 앱도 출시할 수 있나요?</summary>
+          <div class="a">Flutter로 개발하기 때문에 같은 코드로 iOS 앱을 추가할 수 있습니다. App Store 심사와 개발자 계정 세팅이 필요해 iOS 출시는 별도 협의로 진행합니다.</div>
+        </details>
+        <details>
+          <summary>결제는 어떤 방식으로 넣나요?</summary>
+          <div class="a">구독, 포인트, 아이템처럼 앱 안에서 파는 디지털 상품은 구글 정책상 Google Play 인앱결제만 사용할 수 있습니다. PG 결제를 넣으면 정책 위반으로 앱이 정지될 수 있어 인앱결제로 설계합니다.</div>
+        </details>
+        <details>
+          <summary>출시에 실패하면 정말 환불되나요?</summary>
+          <div class="a">구글 정책 위반이 아닌 사유로 출시가 불가능한 경우 100% 환불해 드립니다. 의뢰인 귀책 사유나 작업 시작 후 기획이 크게 변경된 경우는 제외되며, 세부 조건은 상담 시 안내드립니다.</div>
+        </details>
+        <details>
+          <summary>출시 후 유지보수도 해 주시나요?</summary>
+          <div class="a">출시 이후의 기능 추가, 오류 수정, 운영과 유지보수는 기본 제공 범위에 포함되지 않습니다. 별도 협의로 진행할 수 있고, 인계받은 소스코드와 가이드로 직접 운영하실 수도 있습니다.</div>
+        </details>
+        <details>
+          <summary>구글 플레이 개발자 계정이 없어도 되나요?</summary>
+          <div class="a">앱이 올라갈 계정은 의뢰인 명의로 필요합니다. 등록비 25달러(1회)는 의뢰인이 부담하며, 계정 개설과 설정은 안내해 드립니다. 개인 계정은 출시 전 14일 비공개 테스트가 필요하고, 이 과정은 히스티가 대행합니다.</div>
+        </details>
+        <details>
+          <summary>제작한 앱을 포트폴리오로 사용하나요?</summary>
+          <div class="a">제작물은 히스티의 포트폴리오로 활용될 수 있습니다. 공개를 원하지 않으시는 경우 상담 시 말씀해 주시면 반영합니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap final-inner">
+      <div>
+        <h2>만들고 싶은 앱을 글로 적어 주세요.<br>나머지는 히스티가 맡겠습니다.</h2>
+        <p>전화번호와 앱에 대한 간단한 설명만 남겨 주시면 확인 후 빠르게 연락드립니다. 기획서가 없어도 괜찮습니다.</p>
+        <p class="mail">문의 메일 <a href="mailto:histy.helper@gmail.com">histy.helper@gmail.com</a> | 전화 <a href="tel:07045090356">070-4509-0356</a></p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">무료 견적 및 제작 문의하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>HISTY<small>SOFTWARE DEVELOPMENT</small></span>
+      </div>
+      <a class="btn btn-outline" href="https://forms.gle/zc54B5mUKqeahzyo7" target="_blank" rel="noopener">견적 문의</a>
+    </div>
+    <p class="foot-info">
+      <span class="line">히스티 <span class="sep">|</span> 대표 우연우 <span class="sep">|</span> 사업자등록번호 162-18-02499</span>
+      <span class="line"><span class="sep">|</span> 통신판매업 신고번호 2026-서울광진-0758 <span class="sep">|</span> 서울특별시 광진구 구의강변로 11</span>
+      <span class="line"><span class="sep">|</span> <a href="mailto:histy.helper@gmail.com">histy.helper@gmail.com</a> <span class="sep">|</span> <a href="tel:07045090356">070-4509-0356</a></span>
+    </p>
+    <p class="copyright">© 2026 HISTY. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
