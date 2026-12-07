@@ -139,7 +139,9 @@
   .kicker{display:inline-flex; align-items:center; gap:12px; font-size:13px; font-weight:500; color:var(--muted)}
   .kicker::before{content:""; width:20px; height:1px; background:var(--line-2)}
   .kicker b{font-weight:600; color:var(--ink)}
-  .hero h1{margin-top:26px; font-size:clamp(2.1rem, 3.4vw, 3rem); line-height:1.22; letter-spacing:-.025em; text-wrap:balance; max-width:16em}
+  .hero-hook{display:flex; width:fit-content; align-items:center; gap:9px; margin-top:18px; padding:8px 16px 8px 14px; border:1px solid #D9E2F8; border-radius:999px; background:var(--accent-soft); color:var(--accent-deep); font-size:15px; font-weight:700; letter-spacing:-.012em}
+  .hero-hook::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(29,78,216,.14); flex:none}
+  .hero h1{margin-top:16px; font-size:clamp(2.1rem, 3.4vw, 3rem); line-height:1.22; letter-spacing:-.025em; text-wrap:balance; max-width:16em}
   .hero h1 .accent{color:var(--accent)}
   .hero-sub{margin-top:22px; max-width:33em; color:var(--text-2); font-size:17.5px; line-height:1.78}
   .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px}
@@ -401,6 +403,7 @@
     .wrap{padding:0 20px}
     .section{padding:72px 0}
     .hero{padding-top:56px}
+    .hero-hook{margin-top:16px; padding:7px 14px 7px 12px; font-size:14px}
     .hero h1{font-size:clamp(1.95rem,8.2vw,2.4rem); line-height:1.26}
     .hero-sub{font-size:16.5px}
     .hero-actions .btn{width:100%}
@@ -480,6 +483,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="kicker"><b>히스티 HISTY,</b> 소프트웨어 개발 공급 사업자</p>
+          <p class="hero-hook">앱 하나로 부수입 만들기!</p>
           <h1>기획부터 스토어 출시까지,<br><span class="accent">69만 원</span> 올인원 앱 개발</h1>
           <p class="hero-sub">
             만들고 싶은 앱을 글로 적어 주시면 됩니다. 기획 정리, 맞춤 디자인, Flutter 개발,
